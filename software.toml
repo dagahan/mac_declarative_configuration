@@ -25,6 +25,11 @@ uv
 ffmpeg
 xcodegen
 
+# mathematical notes in neovim — typst-preview.nvim runs tinymist and websocat
+typst
+tinymist
+websocat
+
 # languages
 rustup
 swiftly
@@ -59,6 +64,8 @@ sing-box
 kimi-code
 # code-quorum's openrouter council seat
 opencode
+# what CodeCompanion in neovim starts to talk to codex
+codex-acp
 
 # twist-game speech sidecar (~/myprojects/twist-game/ears): the library and its build tools
 whisper.cpp
