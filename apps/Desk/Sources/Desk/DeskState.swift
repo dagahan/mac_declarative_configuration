@@ -10,7 +10,6 @@ struct DeskState {
     private var statusFile: URL { directory.appendingPathComponent("status") }
     private var eventsFile: URL { directory.appendingPathComponent("events.log") }
     private var panelIdFile: URL { directory.appendingPathComponent("panel-id") }
-    private var keyboardBeforeDeskFile: URL { directory.appendingPathComponent("keyboard-before-desk.json") }
     private var agentLockFile: URL { directory.appendingPathComponent("agent.lock") }
 
     private func ensureDirectory() {
@@ -47,19 +46,6 @@ struct DeskState {
         guard panelId != id else { return }
         ensureDirectory()
         try? String(id).write(to: panelIdFile, atomically: true, encoding: .utf8)
-    }
-
-    var keyboardBeforeDesk: [KeyboardLightSetting]? {
-        (try? Data(contentsOf: keyboardBeforeDeskFile)).flatMap { try? JSONDecoder().decode([KeyboardLightSetting].self, from: $0) }
-    }
-
-    func rememberKeyboardBeforeDesk(_ settings: [KeyboardLightSetting]) {
-        ensureDirectory()
-        try? JSONEncoder().encode(settings).write(to: keyboardBeforeDeskFile, options: .atomic)
-    }
-
-    func forgetKeyboardBeforeDesk() {
-        try? FileManager.default.removeItem(at: keyboardBeforeDeskFile)
     }
 
     func takeAgentLock() -> Int32? {

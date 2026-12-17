@@ -55,7 +55,6 @@ final class Agent: NSObject {
         let timer = DispatchSource.makeTimerSource(queue: queue)
         timer.schedule(deadline: .now(), repeating: Self.evaluationInterval)
         timer.setEventHandler { [weak self] in self?.evaluate() }
-        if Displays.online().contains(where: \.isBuiltin) { panelSwitch.giveTheKeyboardItsLightBack() }
         timer.resume()
         evaluationTimer = timer
         let hotKeyIsRegistered = ToggleHotKey.register { [weak self] in
@@ -78,7 +77,6 @@ final class Agent: NSObject {
         rule.woke(at: Date().timeIntervalSinceReferenceDate)
         lastAttempt = [:]
         panelSwitch.state.record("wake")
-        panelSwitch.keepKeyboardDarkWhilePanelIsOff()
         evaluate()
     }
 

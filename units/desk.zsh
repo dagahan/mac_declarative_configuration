@@ -1,8 +1,8 @@
 requires=(base)
 
 # The laptop panel is switched off, not blacked out, while a monitor is attached, and lights
-# up again the moment none is left. The keyboard light goes out with it; the keys, Touch ID
-# and the microphone keep working. ctrl+option+cmd+L overrides it until a cable changes.
+# up again the moment none is left. The keys and their light, Touch ID and the microphone
+# keep working. ctrl+option+cmd+L overrides it until a cable changes.
 build desk from=apps/Desk recipe=recipes/desk.zsh \
       artifact=.build/mac-desk \
       app="$HOME/.local/libexec/mac-desk" proc=mac-desk

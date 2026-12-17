@@ -45,7 +45,7 @@ are cited as A1–B7.
 | Piece | Where | Owns |
 |---|---|---|
 | AeroSpace fork | `vendor/AeroSpace` (branch `mac-setup`) | Monitor identity and letters, per-monitor workspaces, unplug/replug, keys, F3, menu-bar text |
-| Desk helper | `apps/Desk`, new, shaped like `apps/InputLock` | The laptop panel's power and the keyboard light. Nothing else. |
+| Desk helper | `apps/Desk`, new, shaped like `apps/InputLock` | The laptop panel's power. Nothing else. |
 | mac_setup | `config/aerospace/aerospace.toml`, `config/karabiner/karabiner.json`, `units/`, `recipes/` | Declaring and starting all of the above, and handing the Mac back on `mac workspace down` and at login |
 
 The helper and AeroSpace never talk to each other. The helper changes which displays exist;
@@ -243,13 +243,6 @@ releases the keyboard by itself. The safe direction never depends on the agent.
 **Switching.** Session scope only. App-only was measured not to heal itself when the process dies
 (B1). The panel id is remembered while it's visible and saved to the state file, because a
 disabled panel vanishes from every display list (B1).
-
-**Keyboard light.**
-
-- When the panel turns off: save the brightness and auto setting, then set auto off and
-  brightness 0. That held through typing, sleep and unplugging (B3–B6).
-- When the panel turns on: restore both.
-- It is reasserted after wake while the panel is off.
 
 **State.** `$XDG_STATE_HOME/mac_setup/desk/status` and `events.log`, written the way InputLock
 writes its own. There is no on-screen indicator.
