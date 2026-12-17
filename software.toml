@@ -25,6 +25,10 @@ uv
 ffmpeg
 xcodegen
 
+# relaxing mode — tasks/relax.zsh
+mpv
+yt-dlp
+
 # mathematical notes in neovim — typst-preview.nvim runs tinymist and websocat
 typst
 tinymist

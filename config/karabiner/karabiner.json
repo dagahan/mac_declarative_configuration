@@ -222,6 +222,19 @@
                                 "to": [{ "shell_command": "/opt/homebrew/bin/aerospace mission-control" }]
                             }
                         ]
+                    },
+                    {
+                        "description": "Option+M -> relaxing mode on or off",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "m",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "shell_command": "/bin/zsh $HOME/mac_setup/tasks/relax.zsh" }]
+                            }
+                        ]
                     }
                 ]
             }
