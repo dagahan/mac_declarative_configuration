@@ -89,12 +89,8 @@ microsoft-word
 microsoft-excel
 microsoft-powerpoint
 
-# game engine — ~/myprojects/twist-game, GDScript driven from the cli
-godot
-
 # media
 vlc
-spotify
 ayugram
 
 # ai
@@ -109,15 +105,12 @@ codex
 bitwarden
 
 # network
-amneziavpn
-logmein-hamachi
 tailscale-app
 
 # the rest
 google-drive
-# adb; the sdk itself comes from android-studio's first-run wizard
+# adb
 android-platform-tools
-android-studio
 
 [download.hiddify]
 url = "https://github.com/hiddify/hiddify-app/releases/download/v4.1.1/Hiddify-MacOS.dmg"
